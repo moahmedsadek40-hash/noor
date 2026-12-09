@@ -1,0 +1,30 @@
+# Local Android build outputs
+**/out/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Signing keys and credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+local.properties
+.env
+.env.*
+!.env.example
+
+# Optional media omitted from this repository
+noor/res/raw/
+noor/assets/mushaf/
+noor/assets/www/tf/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.iml
+noor/assets/www/adhkar.js
