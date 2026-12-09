@@ -1,4 +1,4 @@
-# Noor: source, 1.16
+# Noor: source, 1.17
 
 **Noor** (نور, package `com.noor.app`) is a lightweight Android Islamic app, and `noor/`
 is its complete project folder.
@@ -24,7 +24,7 @@ create or store a signing key for you. Keep these credentials private and never 
 them. To install an update over a copy already on a phone, you must sign with the same key
 that copy was signed with, otherwise Android refuses the update.
 
-`--version-code` and `--version-name` are set in `build.sh` (16 / 1.16).
+`--version-code` and `--version-name` are set in `build.sh` (17 / 1.17).
 
 ## Media that is NOT in this archive, and how the app gets it
 
