@@ -5,7 +5,7 @@ cd ~/noor
 SDK=$PWD/sdk; BT=$SDK/build-tools/33.0.2; AJ=$SDK/platforms/android-33/android.jar
 rm -rf out && mkdir -p out/gen out/cls out/res
 $BT/aapt2 compile --dir res -o out/res.zip
-$BT/aapt2 link -o out/base.apk -I $AJ --manifest AndroidManifest.xml -A assets --java out/gen --min-sdk-version 21 --target-sdk-version 33 --version-code 16 --version-name 1.16 out/res.zip
+$BT/aapt2 link -o out/base.apk -I $AJ --manifest AndroidManifest.xml -A assets --java out/gen --min-sdk-version 21 --target-sdk-version 33 --version-code 17 --version-name 1.17 out/res.zip
 javac -encoding UTF-8 --release 8 -classpath $AJ -d out/cls $(find src out/gen -name '*.java') 2>&1
 $BT/d8 --lib $AJ --min-api 21 --output out $(find out/cls -name '*.class')
 cp out/base.apk out/app.apk

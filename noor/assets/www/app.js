@@ -984,7 +984,7 @@ function mShow(p,path){
   if(hx)dots+='<i class="mdot hl" style="right:'+hx[0]+'%;top:'+hx[1]+'%"></i>';
  }
  var dim=0;try{dim=(effDark()||S.mstyle=="night")?(+S.mdim||0):0}catch(e){}
- box.innerHTML='<div class="mcard" id="mcard"><img id="mimg" src="'+path+'" style="width:'+w+'%">'+(dim>0?'<i class="mdim" style="opacity:'+(dim/100)+'"></i>':'')+dots+'</div>';
+ box.innerHTML='<div class="mcard" id="mcard"><img id="mimg" src="'+path+'" style="width:'+w+'%" onerror="mPageImgFail('+p+')">'+(dim>0?'<i class="mdim" style="opacity:'+(dim/100)+'"></i>':'')+dots+'</div>';
  mSwipe();
 }
 function mMsg(p,kind){
@@ -1006,7 +1006,13 @@ function mSwipe(){
   if(dx<0)mGo(PG.p+1);else mGo(PG.p-1);
  },{passive:true});
 }
-window.mushafPageReady=function(p,path){if(!$("#mbody"))return;if(+p===PG.p)mShow(+p,path)};
+window.mPageImgFail=function(p){
+ if(!window.__mFail)window.__mFail={};
+ if(window.__mFail[p])return;window.__mFail[p]=1;
+ try{if(N&&N.mushafDownload){mMsg(p,"loading");N.mushafDownload(p);return}}catch(e){}
+ mMsg(p,"fail");
+};
+window.mushafPageReady=function(p,path){try{delete window.__mFail[p]}catch(e){}if(!$("#mbody"))return;if(+p===PG.p)mShow(+p,path)};
 window.mushafPageFail=function(p,code){if(+p===PG.p)mMsg(+p,"fail")};
 window.mushafAllProgress=function(done,total,failed){
  var b=$("#mdlbar");if(!b)return;

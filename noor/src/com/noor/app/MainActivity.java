@@ -636,18 +636,47 @@ public class MainActivity extends Activity implements SensorEventListener {
         final java.util.concurrent.ExecutorService mPool = java.util.concurrent.Executors.newSingleThreadExecutor();
         volatile boolean mStopAll = false;
 
+        volatile boolean mMigrated = false;
         java.io.File mDir() {
             java.io.File d = new java.io.File(getFilesDir(), "mushaf");
             if (!d.exists()) d.mkdirs();
+            if (!mMigrated) { mMigrated = true; mFixNames(d); }
             return d;
         }
-        java.io.File mFile(int p) { return new java.io.File(mDir(), String.format("p%03d.png", p)); }
+        // Older builds formatted page names with a locale-aware %03d pattern, which on an
+        // Arabic-locale phone writes Arabic-Indic digits. Rename those files back to ASCII
+        // digits so pages already downloaded are kept, and drop half-finished .part files.
+        void mFixNames(java.io.File d) {
+            try {
+                java.io.File[] fs = d.listFiles();
+                if (fs == null) return;
+                for (int i = 0; i < fs.length; i++) {
+                    java.io.File f = fs[i];
+                    String n = f.getName();
+                    if (n.indexOf(".part") >= 0) { f.delete(); continue; }
+                    StringBuilder sb = new StringBuilder(n.length());
+                    boolean changed = false;
+                    for (int k = 0; k < n.length(); k++) {
+                        char c = n.charAt(k);
+                        if (c >= '\u0660' && c <= '\u0669') { sb.append((char) ('0' + (c - '\u0660'))); changed = true; }
+                        else if (c >= '\u06F0' && c <= '\u06F9') { sb.append((char) ('0' + (c - '\u06F0'))); changed = true; }
+                        else sb.append(c);
+                    }
+                    if (!changed) continue;
+                    java.io.File to = new java.io.File(d, sb.toString());
+                    if (to.exists()) { f.delete(); } else { f.renameTo(to); }
+                }
+            } catch (Throwable t) { }
+        }
+        String pName(int p) { return "p" + (p < 10 ? "00" : (p < 100 ? "0" : "")) + p + ".png"; }
+        java.io.File mFile(int p) { return new java.io.File(mDir(), pName(p)); }
         boolean mHave(int p) { java.io.File f = mFile(p); return f.exists() && f.length() > 20000; }
 
         @JavascriptInterface public String mushafPath(int p) {
             if (p < 1 || p > M_TOTAL) return "";
-            if (p <= M_BUNDLED) return "file:///android_asset/mushaf/" + String.format("p%03d.png", p);
-            return mHave(p) ? "file://" + mFile(p).getAbsolutePath() : "";
+            if (mHave(p)) return "file://" + mFile(p).getAbsolutePath();
+            if (p <= M_BUNDLED) return "file:///android_asset/mushaf/" + pName(p);
+            return "";
         }
         @JavascriptInterface public int mushafCached() {
             int n = 0;
@@ -775,7 +804,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         void jsM(final String js) { runOnUiThread(() -> { try { web.evaluateJavascript(js, null); } catch (Throwable t) { } }); }
 
         String mFetchPage(int p) {
-            String name = String.format("p%03d.png", p);
+            String name = pName(p);
             String[] urls = new String[]{
                 "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/ayat/hafs/" + p + ".png",
                 "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/ayat/hafs/" + p + ".png"
