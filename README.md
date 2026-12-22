@@ -2,7 +2,7 @@
 
 Noor (نور) is a lightweight Android Islamic app: Quran reading in the Madinah mushaf layout, adhkar with a counter, eight adhan voices, tafsir, Quran search, prayer-time tools, qibla, mosque search, Quran radio, tasbih and a zakat calculator. It works offline, apart from streamed recitation and the mushaf pages it downloads on first use, and it carries no ads.
 
-This repository is the complete source for that single app: package `com.noor.app`. The latest published release is version 1.18 (version code 18), available under Releases; the source tree in this repository corresponds to version 1.17 (version code 17). The source is MIT licensed; the third-party data and fonts keep their own terms, described below.
+This repository is the complete source for that single app: package `com.noor.app`. The latest published release is version 1.19 (version code 19), available under Releases; the source tree in this repository corresponds to version 1.17 (version code 17). The source is MIT licensed; the third-party data and fonts keep their own terms, described below.
 
 ## Build
 
